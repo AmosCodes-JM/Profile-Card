@@ -17,23 +17,39 @@ console.log(profileSKills);
 
 /* ------ LEVEL 2 ------ */
 const profileStats = profileCard.querySelector("#stats");
-const followCount = profileStats.querySelector("#followers-count");
 const profileBtn = profileCard.querySelector("#profileBtn");
+// Follow updates
+const followCounter = profileStats.querySelector("#followers-count");
 const followBtn = profileBtn.querySelector("#follow-btn");
+// Toggle Function
 const followToggle = () => followBtn.classList.toggle("is-following");
+// Like Updates
+const likeCounter = profileStats.querySelector("#likes-count")
+const likedBtn = profileBtn.querySelector("#like-btn");
+// Toggle Function
+const likeToggle = () => likedBtn.classList.toggle("is-liked");
 
-
-let count = Number(followCount.textContent); 
+// Follow and Like Counter Update Function 
+let count = Number(followCounter.textContent); 
 followBtn.addEventListener("click", () => {
     followToggle();    
     if (followBtn.classList.contains("is-following")) {
         count ++;
-        console.log(count);
-        followCount.textContent = count;
+        followCounter.textContent = count;
     } else {
         count --;
-        console.log(count);
-        followCount.textContent = count;
+        followCounter.textContent = count;
+    }
+})
+
+likedBtn.addEventListener("click", () => {
+    likeToggle()
+    if(likedBtn.classList.contains("is-liked")) {
+        count++;
+        likeCounter.textContent = count;
+    } else {
+        count--;
+        likeCounter.textContent = count;
     }
 })
 
