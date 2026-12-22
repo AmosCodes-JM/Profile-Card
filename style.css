@@ -47,8 +47,15 @@
 
 /* Dark mode: put this class on the card */
 .card.dark-card { background: #1e293b; }
-.card.dark-card h1,
-.card.dark-card p { color: #e2e8f0; }
+.card.dark-card h1, 
+.card.dark-card p { 
+  color: #e2e8f0; 
+}
+.dark-button #theme-btn {
+  color: #e2e8f0;
+  background-color: #334155;
+}
+
 
 /* Highlight an input that failed validation */
 .field.has-error { border-color: #ef4444; }

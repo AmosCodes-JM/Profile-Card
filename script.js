@@ -13,7 +13,7 @@ profileImage.classList.add("border-transparent");
 
 // Reading Skills 
 const profileSKills = profileCard.querySelectorAll(".skill-tag");
-console.log(profileSKills);
+// console.log(profileSKills);
 
 /* ------ LEVEL 2 ------ */
 const profileStats = profileCard.querySelector("#stats");
@@ -28,6 +28,15 @@ const likeCounter = profileStats.querySelector("#likes-count")
 const likedBtn = profileBtn.querySelector("#like-btn");
 // Toggle Function
 const likeToggle = () => likedBtn.classList.toggle("is-liked");
+// Dark Toggle Function
+const themeBtn = profileCard.querySelector("#theme-btn");
+themeBtn.addEventListener("click", () => {
+    console.log("Event toggled!");
+    profileCard.classList.toggle("dark-card");
+    profileCard.classList.toggle("dark-button");
+})
+
+
 
 // Follow and Like Counter Update Function 
 let count = Number(followCounter.textContent); 
@@ -55,6 +64,7 @@ likedBtn.addEventListener("click", () => {
 
 /* ------ LEVEL 3 ------ */
 const profileForm = document.querySelector("#edit-form");
+const skillsList = document.querySelector("#skills");
 
 profileForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -64,15 +74,16 @@ profileForm.addEventListener("submit", (event) => {
     const formMessageCheck = (errorMsg) => {
         formMessage.textContent = errorMsg;
     }
+
     const displayError = (name) => {
         formMessage.classList.remove("hidden");
         name.classList.add("has-error");
     }
+
     const removeDisplayError = (name) => {
         formMessage.textContent = "";
         formMessage.classList.add("hidden");
         name.classList.remove("has-error");
-
     }
     
 
@@ -85,6 +96,7 @@ profileForm.addEventListener("submit", (event) => {
     } else {
         removeDisplayError(nameInput)
     }
+
 
     // Role Validation
     const roleInput = profileForm.querySelector("#role-input");
@@ -116,3 +128,8 @@ profileForm.addEventListener("submit", (event) => {
         removeDisplayError(skillInput);
     }
 })
+
+
+    // New Skill Update 
+    const addSkills = profileForm.querySelector("#add-skill-btn");
+    // console.log(`${addSkills} Button CLicked`);
