@@ -168,3 +168,15 @@ profileForm.addEventListener("submit", (event) => {
 })
 
 
+/* LEVEL: 4 
+*  Additional Interactive Features
+*/
+
+// Remove Skill tag once clicked
+profileCard.addEventListener("click", (e) => {
+    const userSkils = e.target.closest(".skill-tag");
+    const userSkillTag = profileCard.querySelector(".skill-tag");
+    if (!userSkils) return;
+    console.log("Skill Tag CLicked");
+    userSkillTag.remove();
+})
