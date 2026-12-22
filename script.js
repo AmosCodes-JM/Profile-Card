@@ -64,16 +64,64 @@ likedBtn.addEventListener("click", () => {
 
 /* ------ LEVEL 3 ------ */
 const profileForm = document.querySelector("#edit-form");
-const skillsList = document.querySelector("#skills");
+
+const nameInput = profileForm.querySelector("#name-input");
+const nameInputCheck = nameInput.value.trim()
+
+const roleInput = profileForm.querySelector("#role-input");
+const roleInputCheck = roleInput.value.trim();
+
+const bioInput = profileForm.querySelector("#bio-input");
+const bioInputCheck = bioInput.value.trim();
+
+const skillInput = profileForm.querySelector("#skill-input");
+const skillInputCheck = skillInput.value.trim();
+const InputCheck = (element) => element.value.trim() 
+
+// Card Updat
+const addSkills = profileForm.querySelector("#add-skill-btn");
+const userName = profileCard.querySelector("#name");
+const role = profileCard.querySelector("#role");
+const bio = profileCard.querySelector("#bio");
+const skillsList = profileCard.querySelector("#skills");
+const formMessage = profileForm.querySelector("#form-message");
+const formMessageCheck = (errorMsg) => {
+    formMessage.textContent = errorMsg;
+}
+/*WORKING ON VALIDATING SKILLS BEFORE ADDING THE VALUE ON THE CARD NOT COMPLETED*/
+addSkills.addEventListener("click", (e) => {
+    const nameValue = nameInput.value.trim();
+    const roleValue = roleInput.value.trim();
+    const bioValue = bioInput.value.trim();
+    
+    userName.textContent = nameValue;
+    role.textContent = roleValue;
+    bio.textContent = bioValue;
+    
+    if (InputCheck(skillInput) !== "") {
+        const skillTag = document.createElement("li");    
+        skillsList.append(skillTag);
+        skillTag.classList.add("skill-tag");
+        skillTag.textContent = InputCheck(skillInput);
+        formMessage.classList.remove("hidden");
+    } else {
+        formMessage.classList.add("hidden");
+        formMessageCheck("Enter a skill");
+    }
+    
+    console.log(bioInput.value);
+    nameInput.value = "";
+    roleInput.value = "";
+    bioInput.value = "";
+    skillInput.value = "";
+})
+/*WORKING ON VALIDATING SKILLS BEFORE ADDING THE VALUE ON THE CARD NOT COMPLETED*/
+
 
 profileForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    const formMessage = profileForm.querySelector("#form-message");
 
     // Validation Functions
-    const formMessageCheck = (errorMsg) => {
-        formMessage.textContent = errorMsg;
-    }
 
     const displayError = (name) => {
         formMessage.classList.remove("hidden");
@@ -85,11 +133,8 @@ profileForm.addEventListener("submit", (event) => {
         formMessage.classList.add("hidden");
         name.classList.remove("has-error");
     }
-    
 
     // Name Validation 
-    const nameInput = profileForm.querySelector("#name-input");
-    const nameInputCheck = nameInput.value.trim()
     if (nameInputCheck === "") {
         formMessageCheck ("Please enter your name");
         displayError(nameInput);
@@ -97,10 +142,7 @@ profileForm.addEventListener("submit", (event) => {
         removeDisplayError(nameInput)
     }
 
-
     // Role Validation
-    const roleInput = profileForm.querySelector("#role-input");
-    const roleInputCheck = roleInput.value.trim();
     if (roleInputCheck === "") {
         formMessageCheck("Please enter your role");
         displayError(roleInput);
@@ -109,8 +151,6 @@ profileForm.addEventListener("submit", (event) => {
     }
 
     // Bio Info Validation  
-    const bioInput = profileForm.querySelector("#bio-input");
-    const bioInputCheck = bioInput.value.trim();
     if (bioInputCheck === "") {
         formMessageCheck("Bio Information Needed")
         displayError(bioInput);
@@ -119,8 +159,6 @@ profileForm.addEventListener("submit", (event) => {
     }
 
     // Skill Info Validation
-    const skillInput = profileForm.querySelector("#skill-input");
-    const skillInputCheck = skillInput.value.trim();
     if (skillInputCheck === "") {
         formMessageCheck("Please enter skill");
         displayError(skillInput);
@@ -130,6 +168,3 @@ profileForm.addEventListener("submit", (event) => {
 })
 
 
-    // New Skill Update 
-    const addSkills = profileForm.querySelector("#add-skill-btn");
-    // console.log(`${addSkills} Button CLicked`);
