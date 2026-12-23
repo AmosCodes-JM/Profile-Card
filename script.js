@@ -63,16 +63,18 @@ likedBtn.addEventListener("click", () => {
 })
 
 /* ------ LEVEL 3 ------ */
+// Card Elements
+const userName = profileCard.querySelector("#name");
+const role = profileCard.querySelector("#role");
+const bio = profileCard.querySelector("#bio");
+const skillsList = profileCard.querySelector("#skills");
+// Form Elements
 const profileForm = document.querySelector("#edit-form");
 const nameInput = profileForm.querySelector("#name-input");
 const roleInput = profileForm.querySelector("#role-input");
 const bioInput = profileForm.querySelector("#bio-input");
 const skillInput = profileForm.querySelector("#skill-input");
 const addSkills = profileForm.querySelector("#add-skill-btn");
-const userName = profileCard.querySelector("#name");
-const role = profileCard.querySelector("#role");
-const bio = profileCard.querySelector("#bio");
-const skillsList = profileCard.querySelector("#skills");
 const formMessage = profileForm.querySelector("#form-message");
 const nameInputCheck = nameInput.value.trim()
 const roleInputCheck = roleInput.value.trim();
@@ -97,32 +99,25 @@ const addRemoveSkills = () => {
     }
 }
 
-/*WORKING ON VALIDATING SKILLS BEFORE ADDING THE VALUE ON THE CARD NOT COMPLETED*/
-addSkills.addEventListener("click", (e) => {
+
+profileForm.addEventListener("submit", () => {
     const nameValue = nameInput.value.trim();
     const roleValue = roleInput.value.trim();
     const bioValue = bioInput.value.trim();
-    
-    userName.textContent = nameValue;
-    role.textContent = roleValue;
-    bio.textContent = bioValue;
-    
-    addRemoveSkills();
-    // Routing Event Listener Clicks using `closest()`
-    const enterKey = e.target.closest("#add-skill-btn");
-    if (!enterKey) return
-
-    if (e.key === "Enter") {
-        console.log("Enter Key registered");
+    const skillValue = skillInput.value.trim();
+// Added validation for Card Updates 
+    if (nameValue !== "" || roleValue !== "" || bioValue !== "" || skillValue !=="") {
+        userName.textContent = nameValue;
+        role.textContent = roleValue;
+        bio.textContent = bioValue;
+        
+        addRemoveSkills();
+        nameInput.value = "";
+        roleInput.value = "";
+        bioInput.value = "";
+        skillInput.value = "";
     }
-    
-    console.log(bioInput.value);
-    nameInput.value = "";
-    roleInput.value = "";
-    bioInput.value = "";
-    skillInput.value = "";
 })
-/*WORKING ON VALIDATING SKILLS BEFORE ADDING THE VALUE ON THE CARD NOT COMPLETED*/
 
 // Adding Skills by pressing the Enter key
 const handleAddSkill = () => {
