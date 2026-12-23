@@ -13,7 +13,6 @@ profileImage.classList.add("border-transparent");
 
 // Reading Skills 
 const profileSKills = profileCard.querySelectorAll(".skill-tag");
-// console.log(profileSKills);
 
 /* ------ LEVEL 2 ------ */
 const profileStats = profileCard.querySelector("#stats");
@@ -31,7 +30,6 @@ const likeToggle = () => likedBtn.classList.toggle("is-liked");
 // Dark Toggle Function
 const themeBtn = profileCard.querySelector("#theme-btn");
 themeBtn.addEventListener("click", () => {
-    console.log("Event toggled!");
     profileCard.classList.toggle("dark-card");
     profileCard.classList.toggle("dark-button");
 })
