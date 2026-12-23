@@ -64,27 +64,22 @@ likedBtn.addEventListener("click", () => {
 
 /* ------ LEVEL 3 ------ */
 const profileForm = document.querySelector("#edit-form");
-
 const nameInput = profileForm.querySelector("#name-input");
-const nameInputCheck = nameInput.value.trim()
-
 const roleInput = profileForm.querySelector("#role-input");
-const roleInputCheck = roleInput.value.trim();
-
 const bioInput = profileForm.querySelector("#bio-input");
-const bioInputCheck = bioInput.value.trim();
-
 const skillInput = profileForm.querySelector("#skill-input");
-const skillInputCheck = skillInput.value.trim();
-const InputCheck = (element) => element.value.trim() 
-
-// Card Updat
 const addSkills = profileForm.querySelector("#add-skill-btn");
 const userName = profileCard.querySelector("#name");
 const role = profileCard.querySelector("#role");
 const bio = profileCard.querySelector("#bio");
 const skillsList = profileCard.querySelector("#skills");
 const formMessage = profileForm.querySelector("#form-message");
+const nameInputCheck = nameInput.value.trim()
+const roleInputCheck = roleInput.value.trim();
+const bioInputCheck = bioInput.value.trim();
+const skillInputCheck = skillInput.value.trim();
+const InputCheck = (element) => element.value.trim() 
+// Card Updates
 const formMessageCheck = (errorMsg) => {
     formMessage.textContent = errorMsg;
 }
@@ -129,23 +124,21 @@ addSkills.addEventListener("click", (e) => {
 })
 /*WORKING ON VALIDATING SKILLS BEFORE ADDING THE VALUE ON THE CARD NOT COMPLETED*/
 
+// Adding Skills by pressing the Enter key
 const handleAddSkill = () => {
     addRemoveSkills();
 }
-
-addSkills.addEventListener("click", handleAddSkill);
-addSkills.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") handleAddSkill();
-})
 
 // Blocking the Enter key from triggering a submit 
 skillInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
         e.preventDefault();
         handleAddSkill()
+        skillInput.value = "";
     }
 })
 
+// Form Submissions for Card Update 
 profileForm.addEventListener("submit", (e) => {
     e.preventDefault();
     // Validation Functions
@@ -196,14 +189,12 @@ profileForm.addEventListener("submit", (e) => {
 
 /* LEVEL: 4 
 *  Additional Interactive Features
+*  Remove Skill tag once clicked | Using one Listener on the list that catches each click 
 */
-// Combining both events into one element
 profileCard.addEventListener("click", (e) => {
     // Routing Event Listenener Clicks using `closest()`
     const userSkils = e.target.closest(".skill-tag");
     const userSkillTag = profileCard.querySelector(".skill-tag");
     if (!userSkils) return;
-    console.log("Skill Tag CLicked");
-    // Remove Skill tag once clicked | Using one Listener on the list that catches each click 
     userSkillTag.remove();
 })
