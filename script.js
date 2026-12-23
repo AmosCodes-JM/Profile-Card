@@ -88,16 +88,8 @@ const formMessage = profileForm.querySelector("#form-message");
 const formMessageCheck = (errorMsg) => {
     formMessage.textContent = errorMsg;
 }
-/*WORKING ON VALIDATING SKILLS BEFORE ADDING THE VALUE ON THE CARD NOT COMPLETED*/
-addSkills.addEventListener("click", (e) => {
-    const nameValue = nameInput.value.trim();
-    const roleValue = roleInput.value.trim();
-    const bioValue = bioInput.value.trim();
-    
-    userName.textContent = nameValue;
-    role.textContent = roleValue;
-    bio.textContent = bioValue;
-    
+
+const addRemoveSkills = () => {
     if (InputCheck(skillInput) !== "") {
         const skillTag = document.createElement("li");    
         skillsList.append(skillTag);
@@ -108,6 +100,26 @@ addSkills.addEventListener("click", (e) => {
         formMessage.classList.add("hidden");
         formMessageCheck("Enter a skill");
     }
+}
+
+/*WORKING ON VALIDATING SKILLS BEFORE ADDING THE VALUE ON THE CARD NOT COMPLETED*/
+addSkills.addEventListener("click", (e) => {
+    const nameValue = nameInput.value.trim();
+    const roleValue = roleInput.value.trim();
+    const bioValue = bioInput.value.trim();
+    
+    userName.textContent = nameValue;
+    role.textContent = roleValue;
+    bio.textContent = bioValue;
+    
+    addRemoveSkills();
+    // Routing Event Listener Clicks using `closest()`
+    const enterKey = e.target.closest("#add-skill-btn");
+    if (!enterKey) return
+
+    if (e.key === "Enter") {
+        console.log("Enter Key registered");
+    }
     
     console.log(bioInput.value);
     nameInput.value = "";
@@ -117,12 +129,26 @@ addSkills.addEventListener("click", (e) => {
 })
 /*WORKING ON VALIDATING SKILLS BEFORE ADDING THE VALUE ON THE CARD NOT COMPLETED*/
 
+const handleAddSkill = () => {
+    addRemoveSkills();
+}
 
-profileForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+addSkills.addEventListener("click", handleAddSkill);
+addSkills.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleAddSkill();
+})
 
+// Blocking the Enter key from triggering a submit 
+skillInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        handleAddSkill()
+    }
+})
+
+profileForm.addEventListener("submit", (e) => {
+    e.preventDefault();
     // Validation Functions
-
     const displayError = (name) => {
         formMessage.classList.remove("hidden");
         name.classList.add("has-error");
@@ -171,12 +197,13 @@ profileForm.addEventListener("submit", (event) => {
 /* LEVEL: 4 
 *  Additional Interactive Features
 */
-
-// Remove Skill tag once clicked
+// Combining both events into one element
 profileCard.addEventListener("click", (e) => {
+    // Routing Event Listenener Clicks using `closest()`
     const userSkils = e.target.closest(".skill-tag");
     const userSkillTag = profileCard.querySelector(".skill-tag");
     if (!userSkils) return;
     console.log("Skill Tag CLicked");
+    // Remove Skill tag once clicked | Using one Listener on the list that catches each click 
     userSkillTag.remove();
 })
