@@ -74,7 +74,7 @@ const nameInput = profileForm.querySelector("#name-input");
 const roleInput = profileForm.querySelector("#role-input");
 const bioInput = profileForm.querySelector("#bio-input");
 const skillInput = profileForm.querySelector("#skill-input");
-const addSkills = profileForm.querySelector("#add-skill-btn");
+const btnSkills = profileForm.querySelector("#add-skill-btn");
 const formMessage = profileForm.querySelector("#form-message");
 const nameInputCheck = nameInput.value.trim()
 const roleInputCheck = roleInput.value.trim();
@@ -100,7 +100,8 @@ const addRemoveSkills = () => {
 }
 
 
-profileForm.addEventListener("submit", () => {
+profileForm.addEventListener("submit", (e) => {
+    e.preventDefault();
     const nameValue = nameInput.value.trim();
     const roleValue = roleInput.value.trim();
     const bioValue = bioInput.value.trim();
@@ -116,8 +117,20 @@ profileForm.addEventListener("submit", () => {
         bio.textContent = bioValue;
         bioInput.value = "";
     } else if (skillValue !=="") {
-        skillInput.value = "";
         addRemoveSkills();
+        skillInput.value = "";
+    }
+})
+
+profileForm.addEventListener("click", (e) => {
+    // Adding skills by Clicking the Add button 
+    const btnAddSkills = e.target.closest("#add-skill-btn");
+    if (!btnAddSkills) return;
+    e.preventDefault();
+    const skillValue = skillInput.value.trim();
+    if (skillValue !== "") {
+        addRemoveSkills();
+        skillInput.value = "";
     }
 })
 
@@ -130,10 +143,10 @@ const handleAddSkill = () => {
 skillInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
         e.preventDefault();
-        handleAddSkill()
+        handleAddSkill();
         skillInput.value = "";
     }
-})
+});
 
 // Form Submissions for Card Update 
 profileForm.addEventListener("submit", (e) => {
