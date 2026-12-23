@@ -106,16 +106,18 @@ profileForm.addEventListener("submit", () => {
     const bioValue = bioInput.value.trim();
     const skillValue = skillInput.value.trim();
 // Added validation for Card Updates 
-    if (nameValue !== "" || roleValue !== "" || bioValue !== "" || skillValue !=="") {
+    if (nameValue !== "") {
         userName.textContent = nameValue;
-        role.textContent = roleValue;
-        bio.textContent = bioValue;
-        
-        addRemoveSkills();
         nameInput.value = "";
+    } else if (roleValue !== "") {
+        role.textContent = roleValue;
         roleInput.value = "";
+    } else if (bioValue !== "") {
+        bio.textContent = bioValue;
         bioInput.value = "";
+    } else if (skillValue !=="") {
         skillInput.value = "";
+        addRemoveSkills();
     }
 })
 
